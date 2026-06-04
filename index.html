@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数の迷宮とひらめきの鍵</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="title-screen" class="screen screen-active">
+      <div class="maze-sky" aria-hidden="true">
+        <span class="star s1"></span>
+        <span class="star s2"></span>
+        <span class="star s3"></span>
+        <span class="formula f1">7+5</span>
+        <span class="formula f2">3×4</span>
+        <span class="formula f3">1/2</span>
+      </div>
+      <p class="eyebrow">スマホブラウザ向け学習パズル</p>
+      <h1>数の迷宮と<br>ひらめきの鍵</h1>
+      <p class="lead">かわいい数字妖怪たちと遊びながら、算数・数学のひらめきを集めよう。</p>
+      <button class="primary-button" type="button" data-action="start">はじめる</button>
+      <p class="notice">
+        このゲームは、数学検定・算数検定の学習レベルを参考にした非公式のオリジナル学習ゲームです。実際の検定問題・過去問・公式問題は使用していません。診断結果はゲーム内の目安であり、合格を保証するものではありません。
+      </p>
+    </section>
+
+    <section id="hero-screen" class="screen">
+      <p class="eyebrow">主人公を選んでください</p>
+      <h2>誰と迷宮へ入りますか？</h2>
+      <div class="hero-grid">
+        <button class="hero-card" type="button" data-hero="一颯" data-partner="夢爾">
+          <span class="hero-face">凛</span>
+          <strong>一颯（いぶき）</strong>
+          <span>落ち着いて考える男の子</span>
+        </button>
+        <button class="hero-card" type="button" data-hero="夢爾" data-partner="一颯">
+          <span class="hero-face hero-face-pink">夢</span>
+          <strong>夢爾（むに）</strong>
+          <span>ひらめきを信じる女の子</span>
+        </button>
+      </div>
+      <p class="small-text">選ばなかった主人公も、大切な同行者として物語に登場します。</p>
+    </section>
+
+    <section id="story-screen" class="screen">
+      <p class="eyebrow">小さな祠の前</p>
+      <h2>かわいい声が聞こえます</h2>
+      <div class="dialogue">
+        <div class="hakarun-icon">億</div>
+        <p>「遊んでほしい✨ ここに私が祀られてるのよ♬」</p>
+      </div>
+      <p id="story-text" class="story-copy"></p>
+      <button class="primary-button" type="button" data-action="enter-room">迷宮へ入る</button>
+    </section>
+
+    <section id="room-screen" class="screen">
+      <header class="room-header">
+        <div>
+          <p class="eyebrow" id="room-label">第1の部屋</p>
+          <h2 id="room-title">たし算の間</h2>
+        </div>
+        <div class="progress-pill" id="progress-pill">0 / 3</div>
+      </header>
+
+      <div class="room-stage" id="room-stage" aria-live="polite">
+        <div class="door door-left"></div>
+        <div class="door door-right"></div>
+        <div class="monster-row" id="monster-row"></div>
+        <button class="orb hidden" id="orb-button" type="button">ひらめきの宝珠</button>
+      </div>
+
+      <article class="question-panel" id="question-panel">
+        <div class="question-meta">
+          <span id="category-label">カテゴリ</span>
+          <span id="level-label">レベル</span>
+        </div>
+        <h3 id="question-text">問題</h3>
+        <div class="choices" id="choices"></div>
+      </article>
+
+      <aside class="kazumaru-box">
+        <div class="kazumaru-face">数</div>
+        <div class="kazumaru-message">
+          <p id="guide-text">数丸がそばで応援しているホー。</p>
+          <button class="next-button hidden" id="next-button" type="button">次へ進む</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="boss-screen" class="screen">
+      <p class="eyebrow">小さな魔女</p>
+      <h2>十（とう）が道をあけました</h2>
+      <div class="boss-figure">十</div>
+      <p class="story-copy">
+        「ここまで考えぬいたのね。億さまも、きっとよろこぶわ。」
+      </p>
+      <button class="primary-button" type="button" data-action="show-result">診断を見る</button>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <p class="eyebrow">数丸の診断</p>
+      <h2>ひらめきの記録</h2>
+      <div class="result-summary" id="result-summary"></div>
+      <div class="result-advice" id="result-advice"></div>
+      <p class="notice">
+        この診断はゲーム内の目安です。合格を保証するものではありません。
+      </p>
+      <button class="secondary-button" type="button" data-action="restart">もう一度あそぶ</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
